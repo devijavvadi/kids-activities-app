@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "chess",
+    "title": "Chess",
+    "color": "#2f3e46"
+  },
+  {
+    "slug": "guitar",
+    "title": "Guitar",
+    "color": "#b5541c"
+  },
+  {
+    "slug": "swimming",
+    "title": "Swimming",
+    "color": "#0a7ea4"
+  },
+  {
+    "slug": "karate",
+    "title": "Karate",
+    "color": "#a4161a"
+  },
+  {
+    "slug": "freestyle-dance",
+    "title": "Freestyle Dance",
+    "color": "#8338ec"
+  },
+  {
+    "slug": "basketball",
+    "title": "Basketball",
+    "color": "#e36414"
+  },
+  {
+    "slug": "tennis",
+    "title": "Tennis",
+    "color": "#4f772d"
+  },
+  {
+    "slug": "badminton",
+    "title": "Badminton",
+    "color": "#1d7874"
+  },
+  {
+    "slug": "piano",
+    "title": "Piano",
+    "color": "#3d348b"
+  }
+]

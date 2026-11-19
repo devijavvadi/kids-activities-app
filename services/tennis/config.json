@@ -1,0 +1,22 @@
+{
+  "slug": "tennis",
+  "title": "Tennis",
+  "classes": [
+    {
+      "id": "tennis-1",
+      "name": "Mini Tennis",
+      "schedule": "Sat 11:00",
+      "minAge": 5,
+      "maxAge": 8,
+      "capacity": 12
+    },
+    {
+      "id": "tennis-2",
+      "name": "Rally Club",
+      "schedule": "Thu 17:00",
+      "minAge": 9,
+      "maxAge": 15,
+      "capacity": 12
+    }
+  ]
+}

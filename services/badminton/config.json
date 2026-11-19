@@ -1,0 +1,22 @@
+{
+  "slug": "badminton",
+  "title": "Badminton",
+  "classes": [
+    {
+      "id": "badminton-1",
+      "name": "Shuttle Starters",
+      "schedule": "Mon 17:30",
+      "minAge": 6,
+      "maxAge": 10,
+      "capacity": 12
+    },
+    {
+      "id": "badminton-2",
+      "name": "Doubles Play",
+      "schedule": "Fri 18:00",
+      "minAge": 11,
+      "maxAge": 17,
+      "capacity": 12
+    }
+  ]
+}

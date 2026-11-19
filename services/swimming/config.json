@@ -1,0 +1,22 @@
+{
+  "slug": "swimming",
+  "title": "Swimming",
+  "classes": [
+    {
+      "id": "swimming-1",
+      "name": "Water Safety Basics",
+      "schedule": "Sat 09:00",
+      "minAge": 4,
+      "maxAge": 7,
+      "capacity": 12
+    },
+    {
+      "id": "swimming-2",
+      "name": "Stroke Technique",
+      "schedule": "Sun 11:00",
+      "minAge": 8,
+      "maxAge": 14,
+      "capacity": 12
+    }
+  ]
+}

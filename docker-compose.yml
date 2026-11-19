@@ -1,0 +1,114 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_dev_password}
+      MYSQL_USER: kids
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-kids_dev_password}
+    volumes:
+      - mysqldata:/var/lib/mysql
+      - ./infra/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+  chess:
+    build: ./services/chess
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql://kids:${MYSQL_PASSWORD:-kids_dev_password}@mysql:3306/chess_db
+    depends_on:
+      mysql:
+        condition: service_healthy
+  guitar:
+    build: ./services/guitar
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql://kids:${MYSQL_PASSWORD:-kids_dev_password}@mysql:3306/guitar_db
+    depends_on:
+      mysql:
+        condition: service_healthy
+  swimming:
+    build: ./services/swimming
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql://kids:${MYSQL_PASSWORD:-kids_dev_password}@mysql:3306/swimming_db
+    depends_on:
+      mysql:
+        condition: service_healthy
+  karate:
+    build: ./services/karate
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql://kids:${MYSQL_PASSWORD:-kids_dev_password}@mysql:3306/karate_db
+    depends_on:
+      mysql:
+        condition: service_healthy
+  freestyle-dance:
+    build: ./services/freestyle-dance
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql://kids:${MYSQL_PASSWORD:-kids_dev_password}@mysql:3306/freestyle_dance_db
+    depends_on:
+      mysql:
+        condition: service_healthy
+  basketball:
+    build: ./services/basketball
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql://kids:${MYSQL_PASSWORD:-kids_dev_password}@mysql:3306/basketball_db
+    depends_on:
+      mysql:
+        condition: service_healthy
+  tennis:
+    build: ./services/tennis
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql://kids:${MYSQL_PASSWORD:-kids_dev_password}@mysql:3306/tennis_db
+    depends_on:
+      mysql:
+        condition: service_healthy
+  badminton:
+    build: ./services/badminton
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql://kids:${MYSQL_PASSWORD:-kids_dev_password}@mysql:3306/badminton_db
+    depends_on:
+      mysql:
+        condition: service_healthy
+  piano:
+    build: ./services/piano
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql://kids:${MYSQL_PASSWORD:-kids_dev_password}@mysql:3306/piano_db
+    depends_on:
+      mysql:
+        condition: service_healthy
+  gateway:
+    build: ./gateway
+    restart: unless-stopped
+    environment:
+      PORT: 4000
+    depends_on:
+      - chess
+      - guitar
+      - swimming
+      - karate
+      - freestyle-dance
+      - basketball
+      - tennis
+      - badminton
+      - piano
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - gateway
+
+volumes:
+  mysqldata:

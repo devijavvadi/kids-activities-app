@@ -1,0 +1,22 @@
+{
+  "slug": "freestyle-dance",
+  "title": "Freestyle Dance",
+  "classes": [
+    {
+      "id": "freestyle-dance-1",
+      "name": "Groove Kids",
+      "schedule": "Wed 16:00",
+      "minAge": 5,
+      "maxAge": 9,
+      "capacity": 12
+    },
+    {
+      "id": "freestyle-dance-2",
+      "name": "Street Style Crew",
+      "schedule": "Sat 14:00",
+      "minAge": 10,
+      "maxAge": 17,
+      "capacity": 12
+    }
+  ]
+}

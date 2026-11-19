@@ -1,0 +1,22 @@
+{
+  "slug": "basketball",
+  "title": "Basketball",
+  "classes": [
+    {
+      "id": "basketball-1",
+      "name": "Dribble and Shoot",
+      "schedule": "Tue 17:00",
+      "minAge": 6,
+      "maxAge": 10,
+      "capacity": 12
+    },
+    {
+      "id": "basketball-2",
+      "name": "Junior League",
+      "schedule": "Sun 13:00",
+      "minAge": 11,
+      "maxAge": 16,
+      "capacity": 12
+    }
+  ]
+}

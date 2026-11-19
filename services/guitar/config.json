@@ -1,0 +1,22 @@
+{
+  "slug": "guitar",
+  "title": "Guitar",
+  "classes": [
+    {
+      "id": "guitar-1",
+      "name": "First Chords",
+      "schedule": "Tue 16:30",
+      "minAge": 7,
+      "maxAge": 11,
+      "capacity": 12
+    },
+    {
+      "id": "guitar-2",
+      "name": "Band Practice",
+      "schedule": "Thu 18:00",
+      "minAge": 12,
+      "maxAge": 17,
+      "capacity": 12
+    }
+  ]
+}

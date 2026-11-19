@@ -1,0 +1,22 @@
+{
+  "slug": "chess",
+  "title": "Chess",
+  "classes": [
+    {
+      "id": "chess-1",
+      "name": "Beginner Chess",
+      "schedule": "Sat 10:00",
+      "minAge": 6,
+      "maxAge": 9,
+      "capacity": 12
+    },
+    {
+      "id": "chess-2",
+      "name": "Tournament Prep",
+      "schedule": "Wed 17:00",
+      "minAge": 10,
+      "maxAge": 14,
+      "capacity": 12
+    }
+  ]
+}

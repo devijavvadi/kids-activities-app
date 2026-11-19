@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>After-school activities for kids</title>
+  <style>
+    :root {
+      --page: #eef2f6;
+      --ink: #1b2430;
+      --muted: #55616f;
+      --surface: #ffffff;
+      --line: #cfd8e2;
+      --focus: #ffb703;
+      --error: #a4161a;
+      --ok: #2d6a4f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #141a22;
+        --ink: #eef2f6;
+        --muted: #a5b0bd;
+        --surface: #1e2631;
+        --line: #36414f;
+        --error: #ff8b8f;
+        --ok: #7bd8a6;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+    }
+    header { max-width: 960px; margin: 0 auto; padding: 40px 20px 8px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; }
+    header p { margin: 0; color: var(--muted); max-width: 52ch; }
+
+    main { max-width: 960px; margin: 0 auto; padding: 24px 20px 56px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .tile {
+      appearance: none;
+      border: 0;
+      border-radius: 6px 22px 6px 22px;
+      min-height: 150px;
+      padding: 18px;
+      display: flex;
+      align-items: flex-end;
+      text-align: left;
+      color: #fff;
+      font: inherit;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--tile, #333);
+      transition: transform 0.15s ease;
+    }
+    .tile:hover { transform: translateY(-3px); }
+    .tile:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    dialog {
+      width: min(560px, calc(100% - 32px));
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    dialog::backdrop { background: rgba(10, 15, 22, 0.55); }
+    .sheet-top {
+      padding: 20px 24px;
+      color: #fff;
+      background: var(--tile, #333);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .sheet-top h2 { margin: 0; font-size: 1.5rem; }
+    .close {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .sheet-body { padding: 20px 24px 24px; }
+    .classes { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 10px; }
+    .classes li { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+    .classes strong { display: block; }
+    .classes span { color: var(--muted); font-size: 0.92rem; }
+
+    form { display: grid; gap: 12px; }
+    label { display: grid; gap: 4px; font-weight: 700; font-size: 0.95rem; }
+    input, select {
+      font: inherit;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--page);
+      color: var(--ink);
+    }
+    .submit {
+      font: inherit;
+      font-weight: 700;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--tile, #333);
+      color: #fff;
+      cursor: pointer;
+    }
+    .submit:disabled { opacity: 0.6; cursor: progress; }
+    .message { min-height: 1.5em; margin: 0; font-weight: 700; }
+    .message.error { color: var(--error); }
+    .message.ok { color: var(--ok); }
+    .page-error { color: var(--error); font-weight: 700; }
+
+    @media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>After-school activities for kids</h1>
+    <p>Pick an activity to see its classes and sign your child up.</p>
+  </header>
+
+  <main>
+    <div class="grid" id="grid" aria-live="polite">Loading activities...</div>
+  </main>
+
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-top" id="sheet-top">
+      <h2 id="sheet-title"></h2>
+      <button class="close" id="close" type="button">Close</button>
+    </div>
+    <div class="sheet-body">
+      <ul class="classes" id="classes"></ul>
+      <form id="form" novalidate>
+        <label>Child's name
+          <input id="childName" name="childName" autocomplete="off" required>
+        </label>
+        <label>Age
+          <input id="age" name="age" type="number" min="3" max="18" required>
+        </label>
+        <label>Class
+          <select id="classId" name="classId" required></select>
+        </label>
+        <button class="submit" id="submit" type="submit">Sign up</button>
+        <p class="message" id="message" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    const grid = document.getElementById('grid');
+    const sheet = document.getElementById('sheet');
+    const sheetTop = document.getElementById('sheet-top');
+    const sheetTitle = document.getElementById('sheet-title');
+    const classesEl = document.getElementById('classes');
+    const classSelect = document.getElementById('classId');
+    const form = document.getElementById('form');
+    const message = document.getElementById('message');
+    const submitBtn = document.getElementById('submit');
+    let current = null;
+
+    function setMessage(text, kind) {
+      message.textContent = text;
+      message.className = 'message' + (kind ? ' ' + kind : '');
+    }
+
+    async function loadActivities() {
+      try {
+        const res = await fetch('/api/activities');
+        if (!res.ok) throw new Error('Request failed');
+        const { activities } = await res.json();
+        grid.textContent = '';
+        for (const a of activities) {
+          const btn = document.createElement('button');
+          btn.className = 'tile';
+          btn.type = 'button';
+          btn.textContent = a.title;
+          btn.style.setProperty('--tile', a.color);
+          btn.addEventListener('click', () => openActivity(a));
+          grid.appendChild(btn);
+        }
+      } catch {
+        grid.innerHTML = '<p class="page-error">Activities could not be loaded. Check that the gateway is running, then refresh.</p>';
+      }
+    }
+
+    async function openActivity(activity) {
+      current = activity;
+      sheet.style.setProperty('--tile', activity.color);
+      sheetTitle.textContent = activity.title;
+      classesEl.textContent = 'Loading classes...';
+      classSelect.textContent = '';
+      form.reset();
+      setMessage('');
+      sheet.showModal();
+      await renderClasses();
+    }
+
+    async function renderClasses() {
+      try {
+        const res = await fetch(`/api/${current.slug}/classes`);
+        if (!res.ok) throw new Error('Request failed');
+        const { classes } = await res.json();
+        classesEl.textContent = '';
+        classSelect.textContent = '';
+        for (const c of classes) {
+          const left = c.capacity - c.enrolled;
+          const li = document.createElement('li');
+          const name = document.createElement('strong');
+          name.textContent = c.name;
+          const info = document.createElement('span');
+          info.textContent = `${c.schedule} · ages ${c.minAge} to ${c.maxAge} · ${left} of ${c.capacity} spots left`;
+          li.append(name, info);
+          classesEl.appendChild(li);
+
+          const opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = c.name;
+          opt.disabled = left <= 0;
+          classSelect.appendChild(opt);
+        }
+      } catch {
+        classesEl.textContent = '';
+        setMessage('Classes could not be loaded. Close this window and try again.', 'error');
+      }
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      setMessage('');
+      submitBtn.disabled = true;
+      try {
+        const res = await fetch(`/api/${current.slug}/enroll`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            childName: form.childName.value,
+            age: Number(form.age.value),
+            classId: form.classId.value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setMessage(data.error || 'Sign-up failed. Try again.', 'error');
+        } else {
+          setMessage(`${data.childName} is signed up.`, 'ok');
+          form.reset();
+          await renderClasses();
+        }
+      } catch {
+        setMessage('Could not reach the server. Try again in a moment.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('close').addEventListener('click', () => sheet.close());
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+
+    loadActivities();
+  </script>
+</body>
+</html>

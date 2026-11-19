@@ -1,0 +1,22 @@
+{
+  "slug": "piano",
+  "title": "Piano",
+  "classes": [
+    {
+      "id": "piano-1",
+      "name": "Keys for Beginners",
+      "schedule": "Wed 15:30",
+      "minAge": 5,
+      "maxAge": 9,
+      "capacity": 12
+    },
+    {
+      "id": "piano-2",
+      "name": "Recital Class",
+      "schedule": "Sat 16:00",
+      "minAge": 10,
+      "maxAge": 17,
+      "capacity": 12
+    }
+  ]
+}

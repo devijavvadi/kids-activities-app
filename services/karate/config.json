@@ -1,0 +1,22 @@
+{
+  "slug": "karate",
+  "title": "Karate",
+  "classes": [
+    {
+      "id": "karate-1",
+      "name": "Little Dragons",
+      "schedule": "Mon 16:00",
+      "minAge": 5,
+      "maxAge": 8,
+      "capacity": 12
+    },
+    {
+      "id": "karate-2",
+      "name": "Belt Training",
+      "schedule": "Fri 17:30",
+      "minAge": 9,
+      "maxAge": 16,
+      "capacity": 12
+    }
+  ]
+}

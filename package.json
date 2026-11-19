@@ -1,0 +1,9 @@
+{
+  "name": "kids-activities",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "generate": "node scripts/generate-services.js",
+    "test": "for d in services/* gateway; do (cd $d && npm test) || exit 1; done"
+  }
+}
