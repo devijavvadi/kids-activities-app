@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -27,16 +26,15 @@ pipeline {
         stage('Build & Push Docker Images') {
             steps {
                 script {
-                    // Map: "ECR-Repository-Name" : "Folder-Path-In-Repo"
                     def services = [
                         'kids-activity-frontend'   : 'frontend',
-                        'kids-activity-api-gateway': 'api-gateway',
-                        'kids-activity-chess'      : 'chess',
-                        'kids-activity-guitar'     : 'guitar'
+                        'kids-activity-api-gateway': 'gateway',
+                        'kids-activity-chess'      : 'services/chess',
+                        'kids-activity-guitar'     : 'services/guitar'
                     ]
 
                     services.each { repoName, folderPath ->
-                        echo "=== Building and pushing ${repoName} from ./${folderPath} ===="
+                        echo "=== Building and pushing ${repoName} from ./${folderPath} ==="
                         sh """
                             docker build -t ${ECR_REGISTRY}/${repoName}:${BUILD_NUMBER} -t ${ECR_REGISTRY}/${repoName}:latest ./${folderPath}
                             docker push ${ECR_REGISTRY}/${repoName}:${BUILD_NUMBER}
