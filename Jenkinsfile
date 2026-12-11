@@ -14,6 +14,20 @@ pipeline {
             }
         }
 
+        stage('SonarQube Code Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh '''
+                        ${SCANNER_HOME}/bin/sonar-scanner \
+                          -Dsonar.projectKey=kids-activities-app \
+                          -Dsonar.projectName=kids-activities-app \
+                          -Dsonar.sources=frontend,gateway,services/chess,services/guitar \
+                          -Dsonar.exclusions=**/node_modules/**,**/*.test.js
+                    '''
+                }
+            }
+        }
+
         stage('Login to Amazon ECR') {
             steps {
                 sh '''
