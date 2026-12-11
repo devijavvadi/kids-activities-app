@@ -34,7 +34,7 @@ pipeline {
                     ]
 
                     services.each { repoName, folderPath ->
-                        echo "=== ***********Building and pushing ${repoName} from ./${folderPath} ===*********"
+                        echo "=== *************Building and pushing ${repoName} from ./${folderPath} ===*********"
                         sh """
                             docker build -t ${ECR_REGISTRY}/${repoName}:${BUILD_NUMBER} -t ${ECR_REGISTRY}/${repoName}:latest ./${folderPath}
                             docker push ${ECR_REGISTRY}/${repoName}:${BUILD_NUMBER}
