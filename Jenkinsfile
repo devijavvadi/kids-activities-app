@@ -18,7 +18,7 @@ pipeline {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     sh '''
-                        ${SCANNER_HOME}/bin/sonar-scanner \
+                        ${scannerHome}/bin/sonar-scanner \
                           -Dsonar.projectKey=kids-activities-app \
                           -Dsonar.projectName=kids-activities-app \
                           -Dsonar.sources=frontend,gateway,services/chess,services/guitar\
