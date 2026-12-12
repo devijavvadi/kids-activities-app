@@ -18,10 +18,10 @@ pipeline {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     sh '''
-                        ${scannerHome}/bin/sonar-scanner \
+                        sonar-scanner \
                           -Dsonar.projectKey=kids-activities-app \
                           -Dsonar.projectName=kids-activities-app \
-                          -Dsonar.sources=frontend,gateway,services/chess,services/guitar\
+                          -Dsonar.sources=frontend,gateway,services/chess,services/guitar \
                           -Dsonar.exclusions=**/node_modules/**,**/*.test.js
                     '''
                 }
