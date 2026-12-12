@@ -18,7 +18,11 @@ pipeline {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     sh '''
-                        sonar-scanner \
+                       docker run --rm \
+                          -e SONAR_HOST_URL="${SONAR_HOST_URL}" \
+                          -e SONAR_TOKEN="${SONAR_AUTH_TOKEN}" \
+                          -v "${WORKSPACE}:/usr/src" \
+                          sonarsource/sonar-scanner-cli \
                           -Dsonar.projectKey=kids-activities-app \
                           -Dsonar.projectName=kids-activities-app \
                           -Dsonar.sources=frontend,gateway,services/chess,services/guitar \
