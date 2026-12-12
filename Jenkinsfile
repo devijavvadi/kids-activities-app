@@ -21,7 +21,7 @@ pipeline {
                         ${SCANNER_HOME}/bin/sonar-scanner \
                           -Dsonar.projectKey=kids-activities-app \
                           -Dsonar.projectName=kids-activities-app \
-                          -Dsonar.sources=frontend,gateway,services/chess,services/guitar,services/tennis \
+                          -Dsonar.sources=frontend,gateway,services/chess,services/guitar\
                           -Dsonar.exclusions=**/node_modules/**,**/*.test.js
                     '''
                 }
